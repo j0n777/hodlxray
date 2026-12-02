@@ -1,0 +1,15 @@
+name: Idea or new source
+description: A chain, protocol, data source or view you want
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What you want
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Where the data could come from
+      description: A public API that answers browsers without a key is best. Say what that provider would see.
