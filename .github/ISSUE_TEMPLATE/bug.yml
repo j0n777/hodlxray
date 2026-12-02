@@ -1,0 +1,31 @@
+name: Wrong number or broken page
+description: A balance, cost, result or page that looks wrong
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Never paste a seed phrase or private key. A public address is enough, and only if you are fine with it being public here."
+  - type: dropdown
+    id: network
+    attributes:
+      label: Network
+      multiple: true
+      options: [Bitcoin, Ethereum, Base, Arbitrum, Optimism, Polygon, zkSync Era, Unichain, Avalanche, BNB Chain, Solana, Other]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What is wrong
+      description: What you see, what you expected, and where you checked the right value (explorer link, exchange statement).
+    validations:
+      required: true
+  - type: textarea
+    id: checks
+    attributes:
+      label: Checks tab
+      description: Anything the checks tab or the network log at the bottom of the page shows (failed sources, mismatched balances).
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device

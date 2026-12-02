@@ -18,6 +18,7 @@ No account. No backend. No cookies. No analytics.
 [![Live](https://img.shields.io/badge/live-hodlxray.com-ff9d2e?style=flat-square&labelColor=0a0c0b)](https://hodlxray.com)
 [![License: AGPL-3.0](https://img.shields.io/github/license/j0n777/hodlxray?style=flat-square&labelColor=0a0c0b&color=4fd08a)](LICENSE)
 [![Stars](https://img.shields.io/github/stars/j0n777/hodlxray?style=flat-square&labelColor=0a0c0b&color=ff9d2e)](https://github.com/j0n777/hodlxray/stargazers)
+[![Tests](https://img.shields.io/github/actions/workflow/status/j0n777/hodlxray/tests.yml?branch=main&style=flat-square&labelColor=0a0c0b&label=tests)](https://github.com/j0n777/hodlxray/actions/workflows/tests.yml)
 [![Last commit](https://img.shields.io/github/last-commit/j0n777/hodlxray?style=flat-square&labelColor=0a0c0b&color=e4e9e5)](https://github.com/j0n777/hodlxray/commits/main)
 <br>
 ![No backend](https://img.shields.io/badge/backend-none-e4e9e5?style=flat-square&labelColor=0a0c0b)
@@ -119,7 +120,7 @@ hodlXray keeps no record of what you look up. The public sources it reads from *
 
 ## Contributing
 
-Issues and pull requests are welcome. Keep it static, dependency-free and private by default: no analytics, no third-party scripts, no new hosts without a line in the CSP and on the setup page.
+Issues and pull requests are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md). Keep it static, dependency-free and private by default. Security problems go through [private reporting](SECURITY.md), not public issues.
 
 ## License
 
