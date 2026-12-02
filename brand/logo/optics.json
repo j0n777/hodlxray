@@ -1,0 +1,11 @@
+{
+  "cap_height": 730.0,
+  "x_height": 550.0,
+  "upm": 1000,
+  "overshoot_top": 0.0137,
+  "overshoot_bottom": 0.0137,
+  "x_overshoot_top": 0.0182,
+  "stem": 20.548,
+  "crossbar": 19.178,
+  "crossbar_stem_ratio": 0.933
+}

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en" class="t-dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<title>hodlXray setup: keys, nodes and sources</title>
+<meta name="description" content="What works with no key, which optional keys unlock more, how to get each one and what each provider sees.">
+<link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+<link rel="stylesheet" href="style.css">
+<style>
+.setup{max-width:980px}
+.setup p{margin:0}
+.setup ol,.setup ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.setup code{color:var(--accent);word-break:break-all}
+.setup dl{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px 16px;margin:0}
+.setup dt{color:var(--dim);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.setup dd{margin:0}
+@media (max-width:640px){.setup dl{grid-template-columns:1fr}.setup dt{margin-top:6px}}
+.setup .tbl{table-layout:fixed}
+.setup .tbl td,.setup .tbl th{white-space:normal;text-align:left;overflow-wrap:anywhere;padding:8px 6px}
+.setup .top{flex-wrap:wrap;gap:12px}
+</style>
+</head>
+<body>
+<div class="page setup">
+  <header class="top">
+    <a href="./" class="brand" aria-label="hodlXray, back to the tracker"><img class="logo on-dark" src="img/logo-dark.svg" alt="hodlXray" width="188" height="64"><img class="logo on-light" src="img/logo-light.svg" alt="hodlXray" width="188" height="64"></a>
+    <div class="grow"></div>
+    <a class="chip inl" href="./"><span class="b">← back to the tracker</span></a>
+  </header>
+  <main>
+    <section class="card help"><h2>setup: keys, nodes and sources</h2>
+      <p>The tracker needs no account and no key. Everything below is optional: each item unlocks something specific, and every key you paste stays in that browser tab only (sessionStorage). It is never sent to this site's server. It goes only to the provider it belongs to.</p>
+      <p class="note">Last checked: 29 November 2026. Plans and limits are the providers' own and can change; the links go to their pages.</p>
+    </section>
+
+    <section class="card"><h2>works with nothing</h2>
+      <ul>
+        <li><b>Bitcoin</b>: addresses and extended public keys (xpub, ypub, zpub). Addresses are derived in your browser; the key itself is never sent.</li>
+        <li><b>EVM networks</b>: Ethereum, Base, Arbitrum, Optimism, Polygon, zkSync Era, Unichain and Avalanche, with full history, cost and result. BNB Chain balances.</li>
+        <li><b>Solana</b>: what each address holds now, Kamino positions, Kamino and Raydium share tokens.</li>
+        <li><b>DeFi</b>: money put in and taken out of each contract, Aave v3 and Uniswap v3 on Ethereum, staked tokens, bridges.</li>
+        <li><b>Fees</b> tab and its share image, movements, labels, CSV, currency (USD, BRL, EUR, GBP).</li>
+      </ul>
+    </section>
+
+    <section class="card" id="solana"><h2>1 · Solana RPC: history, cost and result, Orca and Raydium</h2>
+      <dl>
+        <dt>Why</dt><dd>Solana's official public RPC refuses every request made from a web page (it answers 403 to any request that carries an Origin header), and the free public ones keep only a few days of history. With an RPC of yours the tracker reads the full history, works out cost and result, and finds Orca Whirlpool and Raydium CLMM positions (they are NFTs it can only list through an RPC).</dd>
+        <dt>Get one</dt><dd><ol>
+          <li>Create a free account at <a href="https://dashboard.helius.dev" rel="noopener noreferrer" target="_blank">dashboard.helius.dev</a>. The free plan gives 1M credits a month and 10 requests per second (<a href="https://www.helius.dev/docs/billing/plans" rel="noopener noreferrer" target="_blank">Helius plans</a>).</li>
+          <li>Copy your mainnet RPC address. It looks like <code>https://mainnet.helius-rpc.com/?api-key=YOUR_KEY</code>. Helius also offers a "secure RPC" address made for web pages (<code>https://…-fast-mainnet.helius-rpc.com</code>), which hides the key and is limited to 5 requests per second per IP; both work here.</li>
+          <li>Other providers allowed by this page: QuickNode (<code>*.quiknode.pro</code>), Alchemy (<code>*.alchemy.com</code>), Chainstack (<code>*.chainstack.com</code>), Triton (<code>*.rpcpool.com</code>).</li>
+        </ol></dd>
+        <dt>Paste it</dt><dd>Add a Solana address, open the <b>checks</b> tab, card <b>solana source</b>, then <b>USE THIS RPC</b>.</dd>
+        <dt>Who sees what</dt><dd>The provider sees your IP, your Solana addresses and the key (which ties them to your account). Use a separate account if that matters to you.</dd>
+      </dl>
+    </section>
+
+    <section class="card" id="nfts"><h2>2 · OpenSea key: NFTs and their floor value</h2>
+      <dl>
+        <dt>Why</dt><dd>OpenSea requires a key on every call. With one, the <b>nfts</b> tab lists the NFTs of your Ethereum addresses and values each collection at its floor.</dd>
+        <dt>Get one</dt><dd><ol>
+          <li><b>Instant, no signup</b>: in the nfts tab, <b>GET A FREE KEY AND LOAD</b>. The page asks OpenSea for a free key (<code>POST api.opensea.io/api/v2/auth/keys</code>); it expires after 7 days and allows about 600 reads per hour.</li>
+          <li><b>Permanent</b>: opensea.io → Settings → Developer, verify an email (OpenSea does not accept anonymous email addresses), request access, then <b>Create key</b> (<a href="https://docs.opensea.io/reference/api-keys" rel="noopener noreferrer" target="_blank">OpenSea API keys</a>).</li>
+        </ol></dd>
+        <dt>Paste it</dt><dd><b>nfts</b> tab → <b>or paste your own key</b> → <b>USE THIS KEY</b>.</dd>
+        <dt>Who sees what</dt><dd>OpenSea sees your IP, your Ethereum addresses and the key. A permanent key is tied to the email you verified.</dd>
+      </dl>
+    </section>
+
+    <section class="card" id="bsc"><h2>3 · Etherscan key: BNB Chain history</h2>
+      <dl>
+        <dt>Why</dt><dd>BNB Chain has no free history source left: Etherscan moved it, Base, Optimism and Avalanche off its free plan in November 2025. Without a key the tracker reads what each address holds on BNB Chain now (BNB and about 1,000 tokens of the PancakeSwap list), so it counts in net worth but has no cost and no result.</dd>
+        <dt>Get one</dt><dd>An Etherscan API plan that covers all chains: Lite ($49 a month) or above, according to <a href="https://etherscan.io/apis" rel="noopener noreferrer" target="_blank">etherscan.io/apis</a>. The free plan does not cover BNB Chain.</dd>
+        <dt>Paste it</dt><dd>Add a 0x address, open <b>checks</b>, card <b>networks</b>, field <b>Etherscan API key</b>, then <b>USE THIS KEY</b>.</dd>
+        <dt>Who sees what</dt><dd>Etherscan sees your IP, your 0x addresses and the key, tied to your Etherscan account.</dd>
+      </dl>
+    </section>
+
+    <section class="card" id="node"><h2>4 · your own node: nothing goes to third parties</h2>
+      <dl>
+        <dt>Bitcoin</dt><dd>Any Esplora API, such as the mempool app on Umbrel, Start9 or a self-hosted <a href="https://github.com/mempool/mempool" rel="noopener noreferrer" target="_blank">mempool</a>. Use its API address, ending in <code>/api</code>.</dd>
+        <dt>Ethereum</dt><dd>Any JSON-RPC address of your node (Geth, Nethermind, Erigon, Reth…). It is used for the Aave v3 and Uniswap v3 reads.</dd>
+        <dt>Paste it</dt><dd><b>checks</b> tab, card <b>your own node</b>, then <b>USE THESE</b>.</dd>
+        <dt>Important</dt><dd>The hosted page only allows the public hosts listed in its security policy, so a node at your own address works in the <b>downloadable copy</b> below. EVM history still comes from the Blockscout explorers; Solana uses the RPC from step 1.</dd>
+      </dl>
+    </section>
+
+    <section class="card" id="offline"><h2>5 · downloadable copy</h2>
+      <ol>
+        <li>On the tracker, footer → <b>download this page</b>. You get <code>hodlxray.html</code>, the whole app in one file.</li>
+        <li>Open it from your disk with a browser. Its security policy allows any https host and <code>localhost</code>, so it can reach a node on your network or your machine.</li>
+        <li>Limit: opened from disk, the Base, Arbitrum and Polygon explorers refuse to answer (their bot filter wants the page's address), so those three networks are skipped.</li>
+        <li>To host it yourself instead: the source is in the repository (folder <code>web/</code>); any static web server works, for example <code>python3 -m http.server</code> in that folder.</li>
+      </ol>
+    </section>
+
+    <section class="card" id="privacy"><h2>6 · hiding your IP</h2>
+      <p>Each public source sees your IP together with the addresses you look up, and can link them. To break that link, use a VPN you trust or Tor Browser before pasting addresses, and turn off "remember on this device" on shared computers. A key from steps 1 to 3 ties your lookups to the account that owns it.</p>
+    </section>
+
+    <section class="card" id="sources"><h2>sources used by default</h2>
+      <table class="tbl"><thead><tr><th>host</th><th>used for</th><th>sees</th></tr></thead><tbody>
+        <tr><td>mempool.space · blockstream.info (only if mempool.space fails)</td><td>Bitcoin addresses and xpub addresses</td><td>IP + Bitcoin addresses</td></tr>
+        <tr><td>eth, base, arbitrum, polygon, zksync, unichain .blockscout.com · explorer.optimism.io</td><td>EVM history and balances</td><td>IP + 0x addresses (base, arbitrum and polygon also get this site's bare origin)</td></tr>
+        <tr><td>api.routescan.io</td><td>Avalanche history</td><td>IP + 0x addresses</td></tr>
+        <tr><td>bsc-rpc.publicnode.com · tokens.pancakeswap.finance</td><td>BNB Chain balances · the token list they are checked against</td><td>IP + 0x addresses · IP only</td></tr>
+        <tr><td>ethereum-rpc.publicnode.com · 1rpc.io (only if PublicNode fails)</td><td>Aave v3, Uniswap v3</td><td>IP + 0x addresses</td></tr>
+        <tr><td>lite-api.jup.ag · solana-rpc.publicnode.com</td><td>Solana holdings and account reads</td><td>IP + Solana addresses</td></tr>
+        <tr><td>api.kamino.finance · api-v3.raydium.io</td><td>Kamino positions and share prices · Raydium LP prices</td><td>IP + Solana addresses (Kamino) · IP + LP tokens held (Raydium)</td></tr>
+        <tr><td>coins.llama.fi</td><td>prices</td><td>IP + which tokens and dates are priced</td></tr>
+        <tr><td>api.frankfurter.dev</td><td>exchange rate, only if you pick a currency other than USD</td><td>IP + the currency</td></tr>
+        <tr><td>this site's server</td><td>the page itself</td><td>the page load; never your addresses (they live after the # of the link, which browsers do not send)</td></tr>
+      </tbody></table>
+      <p class="note">The network log at the bottom of the tracker lists every call this tab made, by host.</p>
+    </section>
+  </main>
+</div>
+</body>
+</html>

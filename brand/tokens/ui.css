@@ -1,0 +1,3 @@
+/* hodlXray UI tokens: the two themes the tracker ships (web/style.css). The app sets class t-dark (default) or t-light on <html>. */
+.t-dark{--bg:#0a0c0b;--panel:#111413;--ink:#e4e9e5;--dim:#8f9b95;--line:#232927;--edge:#333b37;--accent:#ff9d2e;--on-accent:#0a0c0b;--good:#4fd08a;--bad:#ff7a70;--buy:#6cb4e0;--sell:#f08a6a}
+.t-light{--bg:#f3f1ea;--panel:#fbfaf5;--ink:#0d0e0d;--dim:#55584f;--line:#cfccc0;--edge:#0d0e0d;--accent:#b8420b;--on-accent:#fbfaf5;--good:#0f6a41;--bad:#b3261e;--buy:#1d5b85;--sell:#b4442c}

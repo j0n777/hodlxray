@@ -1,0 +1,140 @@
+{
+ "units": "wordmark: cap height 100, cap top y=0, baseline y=100, x from the pen origin; index = data-glyph",
+ "text": "hodlXray",
+ "glyphs": [
+  {
+   "index": 1,
+   "char": "h",
+   "x0": 9.04,
+   "x1": 73.42,
+   "pen_x": 0.0,
+   "advance": 82.19,
+   "cap_top": 0,
+   "baseline": 100,
+   "stems": [
+    [
+     9.04,
+     29.59
+    ],
+    [
+     52.88,
+     73.42
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "char": "o",
+   "x0": 86.3,
+   "x1": 152.05,
+   "pen_x": 78.08,
+   "advance": 82.19,
+   "cap_top": 0,
+   "baseline": 100,
+   "stems": [
+    [
+     86.3,
+     106.85
+    ],
+    [
+     131.51,
+     152.05
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "char": "d",
+   "x0": 164.38,
+   "x1": 229.32,
+   "pen_x": 156.16,
+   "advance": 82.19,
+   "cap_top": 0,
+   "baseline": 100,
+   "stems": [
+    [
+     164.38,
+     184.93
+    ],
+    [
+     208.77,
+     229.32
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "char": "l",
+   "x0": 237.67,
+   "x1": 311.64,
+   "pen_x": 234.25,
+   "advance": 82.19,
+   "cap_top": 0,
+   "baseline": 100,
+   "stems": [
+    [
+     260.96,
+     281.51
+    ]
+   ]
+  },
+  {
+   "index": 5,
+   "char": "X",
+   "x0": 315.07,
+   "x1": 391.78,
+   "pen_x": 312.33,
+   "advance": 82.19,
+   "cap_top": 0,
+   "baseline": 100,
+   "stems": []
+  },
+  {
+   "index": 6,
+   "char": "r",
+   "x0": 401.64,
+   "x1": 468.49,
+   "pen_x": 390.41,
+   "advance": 82.19,
+   "cap_top": 0,
+   "baseline": 100,
+   "stems": [
+    [
+     401.64,
+     422.19
+    ]
+   ]
+  },
+  {
+   "index": 7,
+   "char": "a",
+   "x0": 475.21,
+   "x1": 541.92,
+   "pen_x": 468.49,
+   "advance": 82.19,
+   "cap_top": 0,
+   "baseline": 100,
+   "stems": []
+  },
+  {
+   "index": 8,
+   "char": "y",
+   "x0": 550.14,
+   "x1": 625.21,
+   "pen_x": 546.58,
+   "advance": 82.19,
+   "cap_top": 0,
+   "baseline": 100,
+   "stems": [
+    [
+     564.97,
+     585.28
+    ],
+    [
+     591.43,
+     611.79
+    ]
+   ]
+  }
+ ]
+}

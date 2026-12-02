@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" class="t-dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://mempool.space https://blockstream.info https://eth.blockscout.com https://base.blockscout.com https://arbitrum.blockscout.com https://explorer.optimism.io https://polygon.blockscout.com https://zksync.blockscout.com https://unichain.blockscout.com https://api.routescan.io https://bsc-rpc.publicnode.com https://tokens.pancakeswap.finance https://api.etherscan.io https://coins.llama.fi https://lite-api.jup.ag https://solana-rpc.publicnode.com https://*.helius-rpc.com https://*.quiknode.pro https://*.alchemy.com https://*.chainstack.com https://*.rpcpool.com https://api.mainnet-beta.solana.com https://api.kamino.finance https://api-v3.raydium.io https://ethereum-rpc.publicnode.com https://1rpc.io https://api.opensea.io https://api.frankfurter.dev; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<title>hodlXray: crypto portfolio tracker without login</title>
+<meta name="description" content="Paste a public wallet address and see balance, cost basis and profit. Runs in your browser: no account, no cookies, nothing stored.">
+<link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+<link rel="apple-touch-icon" href="img/icon-512.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <h1 class="brand"><img class="logo on-dark" src="img/logo-dark.svg" alt="hodlXray" width="188" height="64"><img class="logo on-light" src="img/logo-light.svg" alt="hodlXray" width="188" height="64"></h1>
+    <div class="badge"><span class="sq"></span>LOCAL ONLY · 0 REQUESTS TO OUR SERVER</div>
+    <div class="grow"></div>
+    <button type="button" class="btn" data-act="help" aria-pressed="false">[ help &amp; privacy ]</button>
+    <button type="button" class="btn" data-act="hide" aria-pressed="false">[ redact ]</button>
+    <button type="button" class="btn" data-act="link">[ keep in link ]</button>
+    <button type="button" class="btn danger" data-act="wipe">[ wipe session ]</button>
+  </header>
+
+  <form class="track" id="form" autocomplete="off">
+    <label for="addr" class="acc b">$ track</label>
+    <input id="addr" type="text" spellcheck="false" autocapitalize="off" placeholder="Bitcoin address or xpub/zpub, 0x or Solana addresses. Never a seed phrase.">
+    <button type="submit" class="primary">ADD WALLET</button>
+  </form>
+  <p class="privacy">We keep no record of what you look up: there is no database behind this page. The public data sources it reads from do see your IP address and the addresses you ask about, so use a VPN or Tor if that matters to you. <button type="button" class="link" data-act="help">How it works</button></p>
+  <div id="status" class="status" role="status" aria-live="polite"></div>
+  <main id="main"></main>
+
+  <footer class="foot">
+    <span>Bitcoin, Ethereum and its L2s (Base, Arbitrum, Optimism, Polygon, zkSync, Unichain), Avalanche, BNB Chain (balances; history with a key) and Solana (experimental). Aave v3, Uniswap v3 and NFTs on Ethereum.</span>
+    <span>no account · no cookies · no analytics</span>
+    <span id="cur" class="hrow" style="gap:8px;flex-wrap:wrap"></span>
+    <a class="link" href="setup.html" data-offline-abs>setup: keys and own node</a>
+    <a class="link" href="hodlxray.html" download data-offline>download this page</a>
+    <a class="link" href="https://github.com/j0n777/hodlxray" rel="noopener noreferrer" target="_blank">source code</a>
+    <button type="button" class="link" data-act="theme">switch theme</button>
+  </footer>
+</div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
