@@ -1,0 +1,28 @@
+# Publishes hodlxray.com: on every push to main that touches web/, runs the tests, builds the
+# `site` branch with web/tools/release.sh and pushes it. Hostinger deploys `site` on each push.
+name: release
+on:
+  push:
+    branches: [main]
+    paths: ['web/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: release
+  cancel-in-progress: false
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test web/tests/ledger.test.mjs
+      - name: Build the site branch
+        run: |
+          git fetch --no-tags --depth=1 origin site:site || true
+          build=$(mktemp -d)
+          GIT_AUTHOR_NAME="github-actions[bot]" GIT_AUTHOR_EMAIL="41898282+github-actions[bot]@users.noreply.github.com" web/tools/release.sh "$build"
+      - run: git push origin site
