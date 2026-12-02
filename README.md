@@ -101,7 +101,7 @@ Any static web server works. There is nothing to install and nothing to build.
 node --test web/tests/ledger.test.mjs              # unit tests
 node web/tests/live.mjs <address> ...              # check against the real sources
 python3 web/tests/backtest-btc.py <address>        # independent BTC recomputation (Blockstream + Kraken closes)
-web/tools/release.sh <empty-dir>                   # build the `site` branch the hosted page deploys from
+web/tools/release.sh <empty-dir>                   # build the `site` branch (CI does this on every merge to main)
 ```
 
 ## Repository
