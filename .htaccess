@@ -1,0 +1,15 @@
+# The tracker lives at hodlxray.com: the old address and www send every visit there (path kept; browsers keep the #).
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP_HOST} ^(wallets\.jonataribas\.com|www\.hodlxray\.com)$ [NC]
+  RewriteRule ^(.*)$ https://hodlxray.com/$1 [R=301,L]
+</IfModule>
+# The page itself is always revalidated; scripts and styles live in a folder named after the release,
+# so a new release is never mixed with files cached from an old one.
+<IfModule mod_headers.c>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  Header set X-Content-Type-Options "nosniff"
+  Header set Referrer-Policy "no-referrer"
+</IfModule>
