@@ -904,7 +904,9 @@ $('#form').addEventListener('submit', (e) => {
   e.preventDefault();
   const v = $('#addr').value;
   $('#addr').value = '';
-  if (v.trim()) add(v);
+  const done = v.trim() ? add(v) : Promise.resolve();
+  // Declarative WebMCP: when an agent submitted the form, answer it instead of leaving it waiting.
+  if (e.agentInvoked && typeof e.respondWith === 'function') e.respondWith(done.then(toolReply));
 });
 
 document.addEventListener('click', async (e) => {
@@ -1049,6 +1051,10 @@ try { const n = JSON.parse(sessionStorage.getItem(NODEKEY) || 'null'); if (n) { 
 try { const c = localStorage.getItem('hodlxray.cur'); if (c && CUR[c] && c !== 'USD') setCurrency(c); } catch { /* ignore */ }
 try { CONFIG.keys.etherscan = sessionStorage.getItem(ESKEY) || null; CONFIG.solana.rpc = sessionStorage.getItem(SOLKEY) || null; } catch { /* no saved key */ }
 try { const k = JSON.parse(sessionStorage.getItem(OSKEY) || 'null'); if (k && k.key) { S.nft.key = k.key; S.nft.expires = k.expires; } } catch { /* no saved key */ }
+function toolReply() {
+  const list = S.wallets.map((w) => `${w.addr} (${w.kind}, ${w.state})`).join('; ');
+  return (S.error ? S.error + ' ' : '') + (list ? `Wallets in this session: ${list}. Results appear on the page as each wallet finishes reading.` : 'No wallet was added.');
+}
 // WebMCP (https://github.com/webmachinelearning/webmcp): lets an agent in the browser add addresses the
 // same way the form does. Nothing leaves the tab that the form would not send; reading starts as usual.
 const mc = document.modelContext || navigator.modelContext;
@@ -1060,9 +1066,7 @@ if (mc && typeof mc.registerTool === 'function') {
     annotations: { readOnlyHint: true },
     async execute({ addresses }) {
       await add(String(addresses ?? ''));
-      const list = S.wallets.map((w) => `${w.addr} (${w.kind}, ${w.state})`).join('; ');
-      const text = (S.error ? S.error + ' ' : '') + (list ? `Wallets in this session: ${list}. Results appear on the page as each wallet finishes reading.` : 'No wallet was added.');
-      return { content: [{ type: 'text', text }] };
+      return { content: [{ type: 'text', text: toolReply() }] };
     },
   })).catch(() => { /* older or partial implementations: the form still works */ });
 }

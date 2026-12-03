@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-S58iYPS2paf6LO6Q3fwsh764W+0c7Acj+RBL7INO5Ck='; style-src 'unsafe-inline'; img-src data:; connect-src https: http://localhost:* http://127.0.0.1:*; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-qvZb9fj+HFAepghdvhkPTNOsFOG1A33FV3uZOfseUgI='; style-src 'unsafe-inline'; img-src data:; connect-src https: http://localhost:* http://127.0.0.1:*; base-uri 'none'; form-action 'none'">
 <title>hodlXray: crypto portfolio tracker without login</title>
 <meta name="description" content="Paste a public wallet address and see balance, cost basis and profit. Runs in your browser: no account, no cookies, nothing stored.">
 <link rel="canonical" href="https://hodlxray.com/">
@@ -247,9 +247,9 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;c
     <button type="button" class="btn danger" data-act="wipe">[ wipe session ]</button>
   </header>
 
-  <form class="track" id="form" autocomplete="off">
+  <form class="track" id="form" autocomplete="off" toolname="track_wallet" tooldescription="Add public crypto addresses to this tracker; it reads their holdings, cost basis, result, DeFi positions and fees in the browser and shows them on the page. Accepts Bitcoin addresses or xpub/ypub/zpub, 0x EVM addresses and Solana addresses. Never a seed phrase or a private key." toolautosubmit>
     <label for="addr" class="acc b">$ track</label>
-    <input id="addr" name="address" type="text" spellcheck="false" autocapitalize="off" placeholder="Bitcoin address or xpub/zpub, 0x or Solana addresses. Never a seed phrase.">
+    <input id="addr" name="addresses" type="text" toolparamdescription="One or more public addresses separated by spaces or commas" spellcheck="false" autocapitalize="off" placeholder="Bitcoin address or xpub/zpub, 0x or Solana addresses. Never a seed phrase.">
     <button type="submit" class="primary">ADD WALLET</button>
   </form>
   <p class="privacy">We keep no record of what you look up: there is no database behind this page. The public data sources it reads from do see your IP address and the addresses you ask about, so use a VPN or Tor if that matters to you. <button type="button" class="link" data-act="help">How it works</button></p>
@@ -264,7 +264,7 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;c
     <span>offline copy</span>
     <a class="link" href="https://github.com/j0n777/hodlxray" rel="noopener noreferrer" target="_blank">source code</a>
     <a class="link" href="https://hodlxray.com/about.html" rel="noopener noreferrer" target="_blank">about</a>
-    <a class="link" href="https://hodlxray.com/about.html#contact" rel="noopener noreferrer" target="_blank">contact</a>
+    <a class="link" href="https://hodlxray.com/contact.html" rel="noopener noreferrer" target="_blank">contact</a>
     <a class="link" href="https://hodlxray.com/terms.html" rel="noopener noreferrer" target="_blank">terms &amp; privacy</a>
     <button type="button" class="link" data-act="theme">switch theme</button>
   </footer>
@@ -3133,7 +3133,9 @@ $('#form').addEventListener('submit', (e) => {
   e.preventDefault();
   const v = $('#addr').value;
   $('#addr').value = '';
-  if (v.trim()) add(v);
+  const done = v.trim() ? add(v) : Promise.resolve();
+  // Declarative WebMCP: when an agent submitted the form, answer it instead of leaving it waiting.
+  if (e.agentInvoked && typeof e.respondWith === 'function') e.respondWith(done.then(toolReply));
 });
 
 document.addEventListener('click', async (e) => {
@@ -3278,6 +3280,10 @@ try { const n = JSON.parse(sessionStorage.getItem(NODEKEY) || 'null'); if (n) { 
 try { const c = localStorage.getItem('hodlxray.cur'); if (c && CUR[c] && c !== 'USD') setCurrency(c); } catch { /* ignore */ }
 try { CONFIG.keys.etherscan = sessionStorage.getItem(ESKEY) || null; CONFIG.solana.rpc = sessionStorage.getItem(SOLKEY) || null; } catch { /* no saved key */ }
 try { const k = JSON.parse(sessionStorage.getItem(OSKEY) || 'null'); if (k && k.key) { S.nft.key = k.key; S.nft.expires = k.expires; } } catch { /* no saved key */ }
+function toolReply() {
+  const list = S.wallets.map((w) => `${w.addr} (${w.kind}, ${w.state})`).join('; ');
+  return (S.error ? S.error + ' ' : '') + (list ? `Wallets in this session: ${list}. Results appear on the page as each wallet finishes reading.` : 'No wallet was added.');
+}
 // WebMCP (https://github.com/webmachinelearning/webmcp): lets an agent in the browser add addresses the
 // same way the form does. Nothing leaves the tab that the form would not send; reading starts as usual.
 const mc = document.modelContext || navigator.modelContext;
@@ -3289,9 +3295,7 @@ if (mc && typeof mc.registerTool === 'function') {
     annotations: { readOnlyHint: true },
     async execute({ addresses }) {
       await add(String(addresses ?? ''));
-      const list = S.wallets.map((w) => `${w.addr} (${w.kind}, ${w.state})`).join('; ');
-      const text = (S.error ? S.error + ' ' : '') + (list ? `Wallets in this session: ${list}. Results appear on the page as each wallet finishes reading.` : 'No wallet was added.');
-      return { content: [{ type: 'text', text }] };
+      return { content: [{ type: 'text', text: toolReply() }] };
     },
   })).catch(() => { /* older or partial implementations: the form still works */ });
 }
