@@ -20,7 +20,7 @@ AddCharset utf-8 .md .txt
   # The home page points agents at its Markdown version and at llms.txt (RFC 8288), and the same URL
   # answers HTML or Markdown depending on Accept, so caches must keep them apart.
   <FilesMatch "^index\.(html|md)$">
-    Header set Link "</index.md>; rel=\"alternate\"; type=\"text/markdown\", </llms.txt>; rel=\"describedby\"; type=\"text/plain\""
+    Header set Link '</index.md>; rel="alternate"; type="text/markdown", </llms.txt>; rel="describedby"; type="text/plain"'
     Header append Vary "Accept"
   </FilesMatch>
   # The downloadable single-file copy duplicates the home page: keep it out of search results.
