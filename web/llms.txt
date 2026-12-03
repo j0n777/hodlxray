@@ -8,7 +8,8 @@ hodlXray never asks for a seed phrase or a private key. The browser reads public
 
 - [Tracker](https://hodlxray.com/): the app itself. Markdown summary: https://hodlxray.com/index.md
 - [Setup: keys, nodes and sources](https://hodlxray.com/setup.html): what works with no key, optional keys (Solana RPC, OpenSea, Etherscan), using your own node, and what each data source sees
-- [About and contact](https://hodlxray.com/about.html): what the project is and how to reach it
+- [About](https://hodlxray.com/about.html): what the project is, what it reads, licence
+- [Contact](https://hodlxray.com/contact.html): GitHub issues for questions and bugs, a private channel for security reports
 - [Terms of use and privacy](https://hodlxray.com/terms.html)
 
 ## Source

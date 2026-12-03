@@ -64,7 +64,8 @@ bare origin as Referer (they refuse requests without it); everything else gets n
   `index.md` and `llms.txt`, and keeps the downloadable `hodlxray.html` out of search results.
 - Each page has a canonical URL and JSON-LD (Organization, WebSite, WebApplication, SoftwareSourceCode).
   `node web/tools/check-seo.mjs` checks them; add new pages to `sitemap.xml` and to `web/tools/release.sh`.
-- `js/app.js` registers a WebMCP tool, `track_wallet`, when the browser offers `document.modelContext`.
+- WebMCP: the form carries `toolname`/`tooldescription` (declarative, answered through `respondWith`), and
+  `js/app.js` registers the same `track_wallet` tool when the browser offers `document.modelContext`.
 - There is no MCP server card: the site has no MCP server, so publishing one would advertise an endpoint
   that does not exist.
 

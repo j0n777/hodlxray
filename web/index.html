@@ -97,9 +97,9 @@
     <button type="button" class="btn danger" data-act="wipe">[ wipe session ]</button>
   </header>
 
-  <form class="track" id="form" autocomplete="off">
+  <form class="track" id="form" autocomplete="off" toolname="track_wallet" tooldescription="Add public crypto addresses to this tracker; it reads their holdings, cost basis, result, DeFi positions and fees in the browser and shows them on the page. Accepts Bitcoin addresses or xpub/ypub/zpub, 0x EVM addresses and Solana addresses. Never a seed phrase or a private key." toolautosubmit>
     <label for="addr" class="acc b">$ track</label>
-    <input id="addr" name="address" type="text" spellcheck="false" autocapitalize="off" placeholder="Bitcoin address or xpub/zpub, 0x or Solana addresses. Never a seed phrase.">
+    <input id="addr" name="addresses" type="text" toolparamdescription="One or more public addresses separated by spaces or commas" spellcheck="false" autocapitalize="off" placeholder="Bitcoin address or xpub/zpub, 0x or Solana addresses. Never a seed phrase.">
     <button type="submit" class="primary">ADD WALLET</button>
   </form>
   <p class="privacy">We keep no record of what you look up: there is no database behind this page. The public data sources it reads from do see your IP address and the addresses you ask about, so use a VPN or Tor if that matters to you. <button type="button" class="link" data-act="help">How it works</button></p>
@@ -114,7 +114,7 @@
     <a class="link" href="hodlxray.html" download data-offline>download this page</a>
     <a class="link" href="https://github.com/j0n777/hodlxray" rel="noopener noreferrer" target="_blank">source code</a>
     <a class="link" href="about.html" data-offline-abs>about</a>
-    <a class="link" href="about.html#contact" data-offline-abs>contact</a>
+    <a class="link" href="contact.html" data-offline-abs>contact</a>
     <a class="link" href="terms.html" data-offline-abs>terms &amp; privacy</a>
     <button type="button" class="link" data-act="theme">switch theme</button>
   </footer>

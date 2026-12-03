@@ -33,6 +33,7 @@ Average cost per asset. Every inflow is a buy at that moment's market price, eve
 ## Links
 
 - [Setup: keys, nodes and sources](https://hodlxray.com/setup.html)
-- [About and contact](https://hodlxray.com/about.html)
+- [About](https://hodlxray.com/about.html)
+- [Contact](https://hodlxray.com/contact.html)
 - [Terms of use and privacy](https://hodlxray.com/terms.html)
 - [Source code (AGPL-3.0)](https://github.com/j0n777/hodlxray)
