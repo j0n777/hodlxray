@@ -1,0 +1,21 @@
+# hodlXray
+
+> Crypto portfolio tracker that runs entirely in the browser. Paste public Bitcoin, EVM or Solana addresses (or a Bitcoin xpub/ypub/zpub) and see holdings, average cost, realized and unrealized result, DeFi positions and network fees. No account, no backend, no cookies, no analytics. Free and open source (AGPL-3.0).
+
+hodlXray never asks for a seed phrase or a private key. The browser reads public chain data directly from the sources listed on the setup page; this site's server only serves the static page. Numbers are estimates from public data, not financial or tax advice.
+
+## Pages
+
+- [Tracker](https://hodlxray.com/): the app itself. Markdown summary: https://hodlxray.com/index.md
+- [Setup: keys, nodes and sources](https://hodlxray.com/setup.html): what works with no key, optional keys (Solana RPC, OpenSea, Etherscan), using your own node, and what each data source sees
+- [About and contact](https://hodlxray.com/about.html): what the project is and how to reach it
+- [Terms of use and privacy](https://hodlxray.com/terms.html)
+
+## Source
+
+- [Source code on GitHub](https://github.com/j0n777/hodlxray): plain HTML, CSS and JavaScript modules, no build step
+- [Brand kit](https://github.com/j0n777/hodlxray/tree/main/brand)
+
+## Optional
+
+- [Downloadable single-file copy](https://hodlxray.com/hodlxray.html): the whole app in one HTML file, for running from disk or against your own node

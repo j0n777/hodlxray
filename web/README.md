@@ -56,6 +56,18 @@ call. The host of this page sees only the page load. "Keep in link" puts the add
 which browsers do not send to servers. Base, Arbitrum and Polygon's explorers receive this site's
 bare origin as Referer (they refuse requests without it); everything else gets no Referer.
 
+## Search engines and agents
+
+- `robots.txt` (with a `Content-Signal` line: search and AI answers yes, AI training no), `sitemap.xml`,
+  `llms.txt` and `index.md` (the home page as Markdown) are served from the site root.
+  `.htaccess` answers `Accept: text/markdown` on `/` with `index.md`, sends a `Link` header pointing at
+  `index.md` and `llms.txt`, and keeps the downloadable `hodlxray.html` out of search results.
+- Each page has a canonical URL and JSON-LD (Organization, WebSite, WebApplication, SoftwareSourceCode).
+  `node web/tools/check-seo.mjs` checks them; add new pages to `sitemap.xml` and to `web/tools/release.sh`.
+- `js/app.js` registers a WebMCP tool, `track_wallet`, when the browser offers `document.modelContext`.
+- There is no MCP server card: the site has no MCP server, so publishing one would advertise an endpoint
+  that does not exist.
+
 ## Brand
 
 The logo files, colour tokens and the guidelines PDF are in `brand/` at the repository root.

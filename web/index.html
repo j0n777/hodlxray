@@ -5,9 +5,82 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://mempool.space https://blockstream.info https://eth.blockscout.com https://base.blockscout.com https://arbitrum.blockscout.com https://explorer.optimism.io https://polygon.blockscout.com https://zksync.blockscout.com https://unichain.blockscout.com https://api.routescan.io https://bsc-rpc.publicnode.com https://tokens.pancakeswap.finance https://api.etherscan.io https://coins.llama.fi https://lite-api.jup.ag https://solana-rpc.publicnode.com https://*.helius-rpc.com https://*.quiknode.pro https://*.alchemy.com https://*.chainstack.com https://*.rpcpool.com https://api.mainnet-beta.solana.com https://api.kamino.finance https://api-v3.raydium.io https://ethereum-rpc.publicnode.com https://1rpc.io https://api.opensea.io https://api.frankfurter.dev; base-uri 'none'; form-action 'none'">
-<meta name="robots" content="noindex">
 <title>hodlXray: crypto portfolio tracker without login</title>
 <meta name="description" content="Paste a public wallet address and see balance, cost basis and profit. Runs in your browser: no account, no cookies, nothing stored.">
+<link rel="canonical" href="https://hodlxray.com/">
+<link rel="alternate" type="text/markdown" href="https://hodlxray.com/index.md" title="This page as Markdown">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="hodlXray">
+<meta property="og:url" content="https://hodlxray.com/">
+<meta property="og:title" content="hodlXray: crypto portfolio tracker without login">
+<meta property="og:description" content="Paste a public wallet address and see balance, cost basis and profit. Runs in your browser: no account, no cookies, nothing stored.">
+<meta property="og:image" content="https://hodlxray.com/og.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="hodlXray: see through your wallets. Nobody sees you.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://hodlxray.com/#org",
+      "name": "hodlXray",
+      "url": "https://hodlxray.com/",
+      "logo": "https://hodlxray.com/icon-512.png",
+      "description": "Open-source crypto portfolio tracker that runs entirely in the browser: no account, no backend, no cookies, no analytics.",
+      "sameAs": ["https://github.com/j0n777/hodlxray"],
+      "contactPoint": [
+        {"@type": "ContactPoint", "contactType": "customer support", "url": "https://github.com/j0n777/hodlxray/issues", "availableLanguage": ["English", "Portuguese"]},
+        {"@type": "ContactPoint", "contactType": "security", "url": "https://github.com/j0n777/hodlxray/security/advisories/new"}
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://hodlxray.com/#website",
+      "name": "hodlXray",
+      "url": "https://hodlxray.com/",
+      "inLanguage": "en",
+      "publisher": {"@id": "https://hodlxray.com/#org"}
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://hodlxray.com/#app",
+      "name": "hodlXray",
+      "url": "https://hodlxray.com/",
+      "description": "Paste public Bitcoin, EVM or Solana addresses (or a Bitcoin xpub/ypub/zpub) and see holdings, average cost, realized and unrealized result, DeFi positions and network fees. Everything is computed in the browser.",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any modern web browser",
+      "browserRequirements": "Requires JavaScript",
+      "isAccessibleForFree": true,
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+      "license": "https://www.gnu.org/licenses/agpl-3.0.html",
+      "image": "https://hodlxray.com/og.png",
+      "featureList": ["Bitcoin addresses and xpub/ypub/zpub, derived locally", "Ethereum, Base, Arbitrum, Optimism, Polygon, zkSync Era, Unichain, Avalanche", "BNB Chain balances", "Solana holdings", "Average cost basis, realized and unrealized result", "DeFi: Aave v3, Uniswap v3, Kamino, Orca, Raydium", "Network fees by chain and year", "No account, no cookies, no analytics"],
+      "publisher": {"@id": "https://hodlxray.com/#org"}
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://hodlxray.com/#code",
+      "name": "hodlXray source code",
+      "codeRepository": "https://github.com/j0n777/hodlxray",
+      "programmingLanguage": "JavaScript",
+      "license": "https://www.gnu.org/licenses/agpl-3.0.html",
+      "targetProduct": {"@id": "https://hodlxray.com/#app"}
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://hodlxray.com/#page",
+      "url": "https://hodlxray.com/",
+      "name": "hodlXray: crypto portfolio tracker without login",
+      "isPartOf": {"@id": "https://hodlxray.com/#website"},
+      "about": {"@id": "https://hodlxray.com/#app"},
+      "primaryImageOfPage": "https://hodlxray.com/og.png"
+    }
+  ]
+}
+</script>
 <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
 <link rel="apple-touch-icon" href="img/icon-512.png">
 <link rel="stylesheet" href="style.css">
@@ -26,7 +99,7 @@
 
   <form class="track" id="form" autocomplete="off">
     <label for="addr" class="acc b">$ track</label>
-    <input id="addr" type="text" spellcheck="false" autocapitalize="off" placeholder="Bitcoin address or xpub/zpub, 0x or Solana addresses. Never a seed phrase.">
+    <input id="addr" name="address" type="text" spellcheck="false" autocapitalize="off" placeholder="Bitcoin address or xpub/zpub, 0x or Solana addresses. Never a seed phrase.">
     <button type="submit" class="primary">ADD WALLET</button>
   </form>
   <p class="privacy">We keep no record of what you look up: there is no database behind this page. The public data sources it reads from do see your IP address and the addresses you ask about, so use a VPN or Tor if that matters to you. <button type="button" class="link" data-act="help">How it works</button></p>
@@ -40,6 +113,9 @@
     <a class="link" href="setup.html" data-offline-abs>setup: keys and own node</a>
     <a class="link" href="hodlxray.html" download data-offline>download this page</a>
     <a class="link" href="https://github.com/j0n777/hodlxray" rel="noopener noreferrer" target="_blank">source code</a>
+    <a class="link" href="about.html" data-offline-abs>about</a>
+    <a class="link" href="about.html#contact" data-offline-abs>contact</a>
+    <a class="link" href="terms.html" data-offline-abs>terms &amp; privacy</a>
     <button type="button" class="link" data-act="theme">switch theme</button>
   </footer>
 </div>

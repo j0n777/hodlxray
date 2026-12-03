@@ -1,0 +1,8 @@
+# hodlXray: a static, open-source crypto portfolio tracker. Every page may be read and indexed.
+# Content signals (https://contentsignals.org/): search and AI answers that link back are welcome;
+# using this site's content to train AI models is not.
+User-Agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+Allow: /
+
+Sitemap: https://hodlxray.com/sitemap.xml

@@ -40,7 +40,7 @@ html = html.replace(/<link rel="apple-touch-icon"[^>]*>\n?/, '');
 html = html.replace('src="img/logo-dark.svg"', `src="${data('web/img/logo-dark.svg', 'image/svg+xml')}"`);
 html = html.replace('src="img/logo-light.svg"', `src="${data('web/img/logo-light.svg', 'image/svg+xml')}"`);
 html = html.replace(/<a [^>]*data-offline>[^<]*<\/a>/, '<span>offline copy</span>');
-html = html.replace('href="setup.html" data-offline-abs', 'href="https://hodlxray.com/setup.html" rel="noopener noreferrer" target="_blank"');
+html = html.replace(/href="([\w.#-]+)" data-offline-abs/g, 'href="https://hodlxray.com/$1" rel="noopener noreferrer" target="_blank"');
 html = html.replace('<script type="module" src="js/app.js"></script>', () => `<script>${js}</script>`);
 for (const must of [`sha256-${hash}`, '<style>', '<script>(() => {']) if (!html.includes(must)) throw new Error(`offline build: ${must} missing`);
 if (/(src|href)="(js|img)\//.test(html)) throw new Error('offline build: a file reference was left behind');

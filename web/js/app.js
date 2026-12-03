@@ -1049,6 +1049,24 @@ try { const n = JSON.parse(sessionStorage.getItem(NODEKEY) || 'null'); if (n) { 
 try { const c = localStorage.getItem('hodlxray.cur'); if (c && CUR[c] && c !== 'USD') setCurrency(c); } catch { /* ignore */ }
 try { CONFIG.keys.etherscan = sessionStorage.getItem(ESKEY) || null; CONFIG.solana.rpc = sessionStorage.getItem(SOLKEY) || null; } catch { /* no saved key */ }
 try { const k = JSON.parse(sessionStorage.getItem(OSKEY) || 'null'); if (k && k.key) { S.nft.key = k.key; S.nft.expires = k.expires; } } catch { /* no saved key */ }
+// WebMCP (https://github.com/webmachinelearning/webmcp): lets an agent in the browser add addresses the
+// same way the form does. Nothing leaves the tab that the form would not send; reading starts as usual.
+const mc = document.modelContext || navigator.modelContext;
+if (mc && typeof mc.registerTool === 'function') {
+  Promise.resolve(mc.registerTool({
+    name: 'track_wallet',
+    description: 'Add public crypto addresses to this tracker; it then reads their holdings, cost basis, result, DeFi positions and fees in the browser and shows them on the page. Accepts Bitcoin addresses or xpub/ypub/zpub, 0x EVM addresses and Solana addresses. Never pass a seed phrase or a private key.',
+    inputSchema: { type: 'object', properties: { addresses: { type: 'string', description: 'One or more public addresses separated by spaces or commas' } }, required: ['addresses'] },
+    annotations: { readOnlyHint: true },
+    async execute({ addresses }) {
+      await add(String(addresses ?? ''));
+      const list = S.wallets.map((w) => `${w.addr} (${w.kind}, ${w.state})`).join('; ');
+      const text = (S.error ? S.error + ' ' : '') + (list ? `Wallets in this session: ${list}. Results appear on the page as each wallet finishes reading.` : 'No wallet was added.');
+      return { content: [{ type: 'text', text }] };
+    },
+  })).catch(() => { /* older or partial implementations: the form still works */ });
+}
+
 const m = location.hash.match(/^#w=(.+)$/);
 const saved = m ? decodeURIComponent(m[1]) : store.load();
 if (saved) add(saved.replace(/,/g, ' '));
