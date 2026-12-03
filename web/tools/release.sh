@@ -7,12 +7,17 @@ build="$1"
 [ -d "$build" ] && [ -z "$(ls -A "$build")" ] || { echo "give an empty directory"; exit 2; }
 ver="r$(git rev-parse --short HEAD)"
 mkdir -p "$build/$ver"
-cp web/index.html web/setup.html web/.htaccess "$build/"
+cp web/index.html web/setup.html web/about.html web/terms.html web/.htaccess "$build/"
+# Fixed URLs that agents, crawlers and link previews look for at the site root.
+cp web/robots.txt web/sitemap.xml web/llms.txt web/index.md web/og.png "$build/"
+cp web/img/icon-512.png "$build/icon-512.png"
 cp -r web/js web/img web/style.css "$build/$ver/"
 sed -i "s#href=\"style.css\"#href=\"$ver/style.css\"#; s#src=\"js/app.js\"#src=\"$ver/js/app.js\"#; s#\"img/#\"$ver/img/#g" "$build/index.html"
-sed -i "s#href=\"style.css\"#href=\"$ver/style.css\"#; s#\"img/#\"$ver/img/#g" "$build/setup.html"
+for f in setup about terms; do
+  sed -i "s#href=\"style.css\"#href=\"$ver/style.css\"#; s#\"img/#\"$ver/img/#g" "$build/$f.html"
+  grep -q "$ver/style.css" "$build/$f.html"
+done
 grep -q "$ver/js/app.js" "$build/index.html"
-grep -q "$ver/style.css" "$build/setup.html"
 node web/tools/offline.mjs "$build/hodlxray.html"
 export GIT_INDEX_FILE="${build%/}.index"
 git read-tree --empty
