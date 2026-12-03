@@ -3,13 +3,28 @@
   RewriteEngine On
   RewriteCond %{HTTP_HOST} ^(wallets\.jonataribas\.com|www\.hodlxray\.com)$ [NC]
   RewriteRule ^(.*)$ https://hodlxray.com/$1 [R=301,L]
+  # Agents that ask for Markdown (Accept: text/markdown) get the home page as Markdown.
+  RewriteCond %{HTTP:Accept} text/markdown [NC]
+  RewriteRule ^(index\.html)?$ index.md [L]
 </IfModule>
+AddType text/markdown .md
+AddCharset utf-8 .md .txt
 # The page itself is always revalidated; scripts and styles live in a folder named after the release,
 # so a new release is never mixed with files cached from an old one.
 <IfModule mod_headers.c>
-  <FilesMatch "\.html$">
+  <FilesMatch "\.(html|md)$">
     Header set Cache-Control "no-cache"
   </FilesMatch>
   Header set X-Content-Type-Options "nosniff"
   Header set Referrer-Policy "no-referrer"
+  # The home page points agents at its Markdown version and at llms.txt (RFC 8288), and the same URL
+  # answers HTML or Markdown depending on Accept, so caches must keep them apart.
+  <FilesMatch "^index\.(html|md)$">
+    Header set Link "</index.md>; rel=\"alternate\"; type=\"text/markdown\", </llms.txt>; rel=\"describedby\"; type=\"text/plain\""
+    Header append Vary "Accept"
+  </FilesMatch>
+  # The downloadable single-file copy duplicates the home page: keep it out of search results.
+  <Files "hodlxray.html">
+    Header set X-Robots-Tag "noindex"
+  </Files>
 </IfModule>

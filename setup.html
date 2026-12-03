@@ -5,14 +5,29 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
-<meta name="robots" content="noindex">
 <title>hodlXray setup: keys, nodes and sources</title>
 <meta name="description" content="What works with no key, which optional keys unlock more, how to get each one and what each provider sees.">
-<link rel="icon" type="image/svg+xml" href="r818dedc/img/favicon.svg">
-<link rel="stylesheet" href="r818dedc/style.css">
+<link rel="canonical" href="https://hodlxray.com/setup.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "url": "https://hodlxray.com/setup.html",
+  "headline": "hodlXray setup: keys, nodes and sources",
+  "description": "What works with no key, which optional keys unlock more, how to get each one and what each provider sees.",
+  "dateModified": "2026-11-29",
+  "inLanguage": "en",
+  "isPartOf": {"@id": "https://hodlxray.com/#website"},
+  "about": {"@id": "https://hodlxray.com/#app"},
+  "publisher": {"@id": "https://hodlxray.com/#org"}
+}
+</script>
+<link rel="icon" type="image/svg+xml" href="r52d4b17/img/favicon.svg">
+<link rel="stylesheet" href="r52d4b17/style.css">
 <style>
 .setup{max-width:980px}
 .setup p{margin:0}
+.setup h1{margin:0;font-size:15px;line-height:22px;font-weight:700}
 .setup ol,.setup ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
 .setup code{color:var(--accent);word-break:break-all}
 .setup dl{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px 16px;margin:0}
@@ -27,12 +42,12 @@
 <body>
 <div class="page setup">
   <header class="top">
-    <a href="./" class="brand" aria-label="hodlXray, back to the tracker"><img class="logo on-dark" src="r818dedc/img/logo-dark.svg" alt="hodlXray" width="188" height="64"><img class="logo on-light" src="r818dedc/img/logo-light.svg" alt="hodlXray" width="188" height="64"></a>
+    <a href="./" class="brand" aria-label="hodlXray, back to the tracker"><img class="logo on-dark" src="r52d4b17/img/logo-dark.svg" alt="hodlXray" width="188" height="64"><img class="logo on-light" src="r52d4b17/img/logo-light.svg" alt="hodlXray" width="188" height="64"></a>
     <div class="grow"></div>
     <a class="chip inl" href="./"><span class="b">← back to the tracker</span></a>
   </header>
   <main>
-    <section class="card help"><h2>setup: keys, nodes and sources</h2>
+    <section class="card help"><h1>setup: keys, nodes and sources</h1>
       <p>The tracker needs no account and no key. Everything below is optional: each item unlocks something specific, and every key you paste stays in that browser tab only (sessionStorage). It is never sent to this site's server. It goes only to the provider it belongs to.</p>
       <p class="note">Last checked: 29 November 2026. Plans and limits are the providers' own and can change; the links go to their pages.</p>
     </section>
@@ -119,6 +134,14 @@
       <p class="note">The network log at the bottom of the tracker lists every call this tab made, by host.</p>
     </section>
   </main>
+  <footer class="foot">
+    <a class="link" href="./">tracker</a>
+    <a class="link" href="setup.html">setup</a>
+    <a class="link" href="about.html">about</a>
+    <a class="link" href="about.html#contact">contact</a>
+    <a class="link" href="terms.html">terms &amp; privacy</a>
+    <a class="link" href="https://github.com/j0n777/hodlxray" rel="noopener noreferrer" target="_blank">source code</a>
+  </footer>
 </div>
 </body>
 </html>
