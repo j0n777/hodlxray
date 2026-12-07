@@ -290,6 +290,21 @@ test('labels: a move to your own account is not a sale; ignored moves leave the 
   assert.equal(labeled.assets[0].recon.status, 'ok');
 });
 
+test('labels: coins returning from your own account keep the cost that left', () => {
+  const E = 10n ** 18n;
+  const A = { key: 'ethereum:native', chain: 'ethereum', symbol: 'ETH', decimals: 18, priceId: 'coingecko:ethereum' };
+  const leg = (txid, ts, raw) => ({ chain: 'ethereum', txid, ts, asset: A, raw, fee: false });
+  const px = { at: (id, ts) => (ts < 50000 ? 1000 : 3000) };
+  // Buy 2 ETH at $1000, send 1 to an unlisted account, receive that 1 back when the price is $3000.
+  const res = [{ chain: 'ethereum', legs: [leg('buy', 1000, 2n * E), leg('toCex', 60000, -1n * E), leg('fromCex', 90000, 1n * E)], balances: [{ asset: A, raw: 2n * E }], warnings: [] }];
+  const book = build(res, px, new Map([['coingecko:ethereum', 3000]]), new Map([['ethereum|toCex|ethereum:native', 'own'], ['ethereum|fromCex|ethereum:native', 'own']]));
+  const a = book.assets[0];
+  near(a.realized, 0);
+  near(a.cost, 2000);
+  near(a.avg, 1000);
+  near(a.unrealized, 4000);
+});
+
 test('xpub: addresses match the BIP84 and BIP44 test vectors; RIPEMD-160 matches its spec', async () => {
   const { parse, derive, ripemd160 } = await import('../js/xpub.js');
   const hex = (b) => [...b].map((x) => x.toString(16).padStart(2, '0')).join('');
