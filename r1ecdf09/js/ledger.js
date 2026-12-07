@@ -77,6 +77,8 @@ export function build(results, prices, current, labels = new Map()) {
   events.sort((a, b) => a.ts - b.ts || (a.txid < b.txid ? -1 : 1));
 
   const pos = new Map();
+  // Cost that left with an 'own' move. Without it, the coins coming back are booked as a new purchase at that day's price.
+  const parked = new Map();
   const issues = { inNoPrice: 0, outNoPrice: 0, overspent: 0 };
   const lines = [];
   for (const e of events) {
@@ -92,6 +94,22 @@ export function build(results, prices, current, labels = new Map()) {
         p.qty -= covered;
         p.cost -= cost;
         line.cost = cost;
+        const park = parked.get(l.asset.key) ?? { qty: 0, cost: 0 };
+        park.qty += covered;
+        park.cost += cost;
+        parked.set(l.asset.key, park);
+      } else if (l.label === 'own' && l.qty > 0) { // back from that account: the cost that left returns with the coins
+        const park = parked.get(l.asset.key) ?? { qty: 0, cost: 0 };
+        const fromPark = Math.min(l.qty, park.qty);
+        const carried = park.qty > 0 ? (park.cost / park.qty) * fromPark : 0;
+        park.qty -= fromPark;
+        park.cost -= carried;
+        const rest = l.qty - fromPark;
+        const restCost = rest > 0 ? (l.usd ?? 0) * (rest / l.qty) : 0;
+        p.qty += l.qty;
+        p.cost += carried + restCost;
+        line.cost = carried + restCost;
+        if (rest > 0 && l.usd == null) { line.alert = 'no price: cost counted as zero'; issues.inNoPrice++; }
       } else if (l.bridge && l.qty < 0) {
         const covered = Math.min(-l.qty, p.qty);
         const cost = p.qty > 0 ? (p.cost / p.qty) * covered : 0;
