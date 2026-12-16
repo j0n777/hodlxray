@@ -16,7 +16,8 @@ export function buildActivity(perWallet, priceAt, keep = () => true, labels = ne
       rows.push({ ts: l.ts, addr, chain: l.chain, txid: l.txid, key: l.asset.key, symbol: l.asset.symbol, priceId: l.asset.priceId, qty, usd: p == null ? null : Math.abs(qty) * p, fee: !!l.fee, internal: false, swap: false, large: false, dust: false, hidden: !keep(l.asset.key), label: l.fee ? null : labels.get(labelKey(l)) ?? null });
     }
   }
-  // Same transaction and asset leaving one listed wallet and entering another = your own transfer.
+  // Same transaction and asset: only the amount that left one listed wallet and arrived at another
+  // is your own transfer. The remainder still crossed the edge (paid out, or received from outside).
   const byTx = new Map();
   for (const r of rows) {
     if (r.fee) continue;
@@ -25,9 +26,32 @@ export function buildActivity(perWallet, priceAt, keep = () => true, labels = ne
     byTx.get(k).push(r);
   }
   for (const list of byTx.values()) {
-    const outs = list.filter((r) => r.qty < 0);
-    const ins = list.filter((r) => r.qty > 0);
-    if (outs.length && ins.length && outs.some((o) => ins.some((i) => i.addr !== o.addr))) for (const r of list) r.internal = true;
+    const ins = list.filter((r) => r.qty > 0).map((r) => ({ r, left: r.qty }));
+    const outs = list.filter((r) => r.qty < 0).map((r) => ({ r, left: -r.qty }));
+    for (const o of outs) {
+      for (const i of ins) {
+        if (!(o.left > 0)) break;
+        if (!(i.left > 0) || i.r.addr === o.r.addr) continue;
+        const m = Math.min(o.left, i.left);
+        o.left -= m;
+        i.left -= m;
+      }
+    }
+    const replace = new Map();
+    for (const side of [...outs, ...ins]) {
+      const full = Math.abs(side.r.qty);
+      const moved = full - side.left;
+      if (!(moved > full * 1e-9)) continue;
+      if (!(side.left > full * 1e-9)) { side.r.internal = true; continue; }
+      const sign = side.r.qty < 0 ? -1 : 1;
+      const cut = (qty, internal) => ({ ...side.r, qty, usd: side.r.usd == null ? null : side.r.usd * (Math.abs(qty) / full), internal });
+      replace.set(side.r, [cut(sign * moved, true), cut(sign * side.left, false)]);
+    }
+    if (!replace.size) continue;
+    for (let i = rows.length - 1; i >= 0; i--) {
+      const parts = replace.get(rows[i]);
+      if (parts) rows.splice(i, 1, ...parts);
+    }
   }
   // The same coin leaving one network and arriving on another: a bridge between your own holdings.
   pairBridges(rows.filter((r) => !r.internal && !r.hidden));
