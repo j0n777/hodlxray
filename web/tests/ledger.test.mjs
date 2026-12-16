@@ -129,6 +129,34 @@ test('activity: own transfers, large moves, dust and an emptied wallet', async (
   assert.deepEqual(emptied.map((f) => [f.addr, f.own]), [['W2', false], ['W1', true]]);
 });
 
+test('activity: only the coins that reached another listed wallet are an internal transfer', async () => {
+  const { buildActivity, flows } = await import('../js/activity.js');
+  const A = { key: 'bitcoin:btc', chain: 'bitcoin', symbol: 'BTC', decimals: 8, priceId: 'btc' };
+  const L = (txid, ts, raw, fee = false) => ({ chain: 'bitcoin', txid, ts, asset: A, raw, fee });
+  // W1 sends 1 BTC. 0.4 arrives in W2; 0.6 leaves to someone who is not listed. BTC is $50,000.
+  const per = [
+    { addr: 'W1', legs: [L('buy', 86400, 100_000_000n), L('out', 2 * 86400, -100_000_000n)] },
+    { addr: 'W2', legs: [L('out', 2 * 86400, 40_000_000n)] },
+  ];
+  const act = buildActivity(per, () => 50000);
+  const w1 = act.rows.filter((r) => r.txid === 'out' && r.addr === 'W1');
+  const w2 = act.rows.find((r) => r.txid === 'out' && r.addr === 'W2');
+  assert.equal(w2.internal, true);
+  near(w2.qty, 0.4);
+  const internal = w1.find((r) => r.internal);
+  const external = w1.find((r) => !r.internal);
+  near(internal.qty, -0.4);
+  near(external.qty, -0.6);
+  assert.equal(external.large, true);
+  assert.equal(internal.large, false);
+  const f = flows(act.rows, () => 50000);
+  assert.equal(f.inThen, 50000);
+  assert.equal(f.outThen, 30000);
+  assert.equal(f.own, 20000);
+  const emptied = act.flags.filter((x) => x.kind === 'emptied');
+  assert.deepEqual(emptied.map((x) => [x.addr, x.own]), [['W1', false]]);
+});
+
 test('uniswap v3 amounts: in range, below and above', async () => {
   const { uniAmounts, decodeString } = await import('../js/defi.js');
   const L = 10n ** 18n;
