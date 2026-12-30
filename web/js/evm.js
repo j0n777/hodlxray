@@ -3,6 +3,9 @@
 const ts = (s) => Math.floor(Date.parse(s) / 1000);
 const lower = (x) => ((x && x.hash) || '').toLowerCase();
 const spam = (tok) => (tok.reputation != null && tok.reputation !== 'ok') || tok.is_scam === true;
+// Blockscout sets is_contract on an EIP-7702 delegated EOA because the account carries code.
+// The address is still a person's wallet: a transfer there is a payment, not a protocol deposit.
+const protocol = (a) => !!(a && a.is_contract && a.proxy_type !== 'eip7702');
 
 class Truncated extends Error {}
 
@@ -146,7 +149,7 @@ export function contracts(chain, cfg, raws) {
   const seen = new Set();
   for (const r of raws) {
     for (const t of r.txs) {
-      if (!t.timestamp || !t.to || !t.to.is_contract || own.has(lower(t.to)) || !own.has(lower(t.from)) || seen.has('t' + t.hash)) continue;
+      if (!t.timestamp || !t.to || !protocol(t.to) || own.has(lower(t.to)) || !own.has(lower(t.from)) || seen.has('t' + t.hash)) continue;
       seen.add('t' + t.hash);
       const e = entry(t.to, ts(t.timestamp));
       e.n++;
@@ -156,7 +159,7 @@ export function contracts(chain, cfg, raws) {
     }
     for (const t of r.itxs) {
       const k = `i${t.transaction_hash}|${t.index}`;
-      if (t.success === false || !t.timestamp || !t.from || !t.from.is_contract || own.has(lower(t.from)) || !own.has(lower(t.to)) || seen.has(k)) continue;
+      if (t.success === false || !t.timestamp || !t.from || !protocol(t.from) || own.has(lower(t.from)) || !own.has(lower(t.to)) || seen.has(k)) continue;
       seen.add(k);
       const v = BigInt(t.value || 0);
       if (v) flow(entry(t.from, ts(t.timestamp)), native, 'in', v, ts(t.timestamp), t.transaction_hash);
@@ -173,8 +176,8 @@ export function contracts(chain, cfg, raws) {
       const fromOwn = own.has(lower(t.from));
       const toOwn = own.has(lower(t.to));
       const when = ts(t.timestamp);
-      if (fromOwn && !toOwn && t.to.is_contract) { const e = entry(t.to, when); flow(e, asset, 'out', v, when, t.transaction_hash); method(e, t.method); }
-      if (toOwn && !fromOwn && t.from.is_contract) { const e = entry(t.from, when); flow(e, asset, 'in', v, when, t.transaction_hash); method(e, t.method); }
+      if (fromOwn && !toOwn && protocol(t.to)) { const e = entry(t.to, when); flow(e, asset, 'out', v, when, t.transaction_hash); method(e, t.method); }
+      if (toOwn && !fromOwn && protocol(t.from)) { const e = entry(t.from, when); flow(e, asset, 'in', v, when, t.transaction_hash); method(e, t.method); }
     }
   }
   return [...map.values()].filter((e) => e.flows.size).map((e) => ({ ...e, methods: [...e.methods], flows: [...e.flows.values()] }));

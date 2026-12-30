@@ -193,6 +193,23 @@ test('contracts: a deposit stays open, a trade does not', async () => {
   assert.equal(by('Router').open, false);
 });
 
+test('contracts: a payment to an EIP-7702 wallet is not a deposit in a protocol', async () => {
+  const { contracts, rateContracts } = await import('../js/evm.js');
+  const me = { hash: '0xME', is_contract: false };
+  // Blockscout sets is_contract on a delegated EOA: the account still belongs to a person.
+  const friend = { hash: '0xFRIEND', name: null, is_contract: true, is_verified: true, proxy_type: 'eip7702' };
+  const tok = { type: 'ERC-20', address_hash: '0xUSDC', symbol: 'USDC', decimals: '6', reputation: 'ok' };
+  const raw = { addr: '0xME', txs: [
+    { hash: 'eth', timestamp: '2025-01-01T00:00:00Z', from: me, to: friend, value: '1000000000000000000', status: 'ok', fee: { value: '0' } },
+  ], itxs: [], tts: [
+    { transaction_hash: 'usdc', log_index: 1, timestamp: '2025-01-02T00:00:00Z', from: me, to: friend, token: tok, total: { value: '100000000' }, method: 'transfer' },
+  ] };
+  const list = contracts('ethereum', { llama: 'ethereum', nativeSymbol: 'ETH', nativePrice: 'coingecko:ethereum' }, [raw]);
+  assert.equal(list.length, 0);
+  const rated = rateContracts(list, (id) => (id.includes('usdc') ? 1 : 3000), () => 1);
+  assert.equal(rated.length, 0);
+});
+
 test('receipts: a stake is confirmed by its transaction, a plain purchase is not', async () => {
   const { receipts, rateReceipts } = await import('../js/evm.js');
   const me = { hash: '0xME' };
